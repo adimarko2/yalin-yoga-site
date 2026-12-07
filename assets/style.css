@@ -1,4 +1,4 @@
-/* ילין יוגה · מובייל קודם */
+/* יוגה עם ילין · מובייל קודם */
 :root{
   --ink:#1d3346;        /* נייבי עמוק במקום שחור */
   --sub:#5a7183;
@@ -42,6 +42,8 @@ img{display:block}
 .eyebrow{margin:0 0 8px;font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--leaf)}
 .hero h1{font-size:clamp(1.85rem,7.6vw,3rem)}
 .hero__lead{margin:14px auto 0;max-width:34ch;color:var(--sub)}
+.hero__photo{margin:22px auto 0;max-width:420px;aspect-ratio:4/3;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(31,78,107,.18);border:4px solid rgba(255,255,255,.8)}
+.hero__photo img{object-position:50% 72%}
 .hero__cta{display:flex;flex-direction:column;gap:10px;margin:24px auto 0;max-width:340px}
 .feel{display:flex;justify-content:center;gap:8px;list-style:none;padding:0;margin:22px 0 0}
 .feel li{padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(31,78,107,.12);font-size:.9rem;color:var(--sea)}
@@ -78,9 +80,6 @@ img{display:block}
 .class__time{grid-row:span 2;display:grid;place-items:center;width:76px;height:76px;border-radius:18px;background:var(--mist);font-size:1.35rem;font-weight:700;color:var(--sea);direction:ltr}
 .class__name{font-weight:700;font-size:1.05rem}
 .class__meta{font-size:.88rem;color:var(--sub)}
-.class__lvl{display:inline-block;margin-inline-start:6px;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:2px}
-.lvl-b{background:var(--leaf-l);color:#3f6b4c}
-.lvl-a{background:var(--blush);color:#8a4f3c}
 .class .btn{grid-column:1 / -1;margin-top:10px;min-height:50px}
 .empty{padding:22px 18px;border-radius:var(--r);background:linear-gradient(160deg,#fff,var(--mist));border:1px dashed rgba(31,78,107,.25);text-align:center}
 .empty p{margin:0 0 12px;color:var(--sub)}
@@ -88,10 +87,10 @@ img{display:block}
 
 /* עליה */
 .about{display:grid;gap:18px}
-.about__photo{aspect-ratio:4/5;max-height:420px;border-radius:28px;background:
-  radial-gradient(60% 50% at 70% 20%,#fff,transparent 70%),linear-gradient(170deg,var(--sky),var(--leaf-l) 60%,var(--blush));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--sea);font-size:.9rem}
-.about__photo span{background:rgba(255,255,255,.75);padding:4px 12px;border-radius:999px}
+.about__photo{margin:0;aspect-ratio:4/5;max-height:460px;border-radius:28px;overflow:hidden;background:var(--mist);box-shadow:var(--shadow)}
+.about__photo img,.hero__photo img,.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.gallery img{aspect-ratio:3/4;border-radius:20px;height:auto}
 .about__text p{margin:0 0 12px}
 .fit{margin-top:22px;padding:20px 18px;border-radius:var(--r);background:var(--mist)}
 .fit h3{font-size:1.2rem;margin-bottom:10px}
@@ -177,7 +176,29 @@ img{display:block}
 .draft{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--blush);font-size:.85rem;color:#7a4b3b}
 .err{min-height:1.2em;margin:10px 0 6px;color:#b0473a;font-size:.9rem}
 .fine{margin:10px 0 0;text-align:center;font-size:.82rem;color:var(--sub)}
-.step[data-step="4"] .btn{margin-top:16px}
+.step[data-step="7"] .btn{margin-top:16px}
+.step .btn--block[data-next]{margin-top:18px}
+.privacy{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--mist);font-size:.9rem}
+.privacy summary{cursor:pointer;font-weight:700;color:var(--sea);min-height:28px}
+.privacy p{margin:8px 0 0;color:var(--ink)}
+.qs{display:grid;gap:8px;margin-top:14px}
+.q{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.95rem;line-height:1.45}
+.q input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#b0473a}
+.q:has(input:checked){border-color:#d8a197;background:#fbf0ed}
+#yogaList .q input{accent-color:var(--sea)}
+#yogaList .q:has(input:checked){border-color:var(--sea);background:var(--mist)}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbf0ed;color:#8a3d31;font-size:.92rem;font-weight:600}
+.mini{margin:14px 0 6px;font-size:.9rem;color:var(--sub);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags label{position:relative}
+.tags input{position:absolute;opacity:0}
+.tags span{display:block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.9rem;cursor:pointer}
+.tags input:checked+span{border-color:var(--sea);background:var(--mist);font-weight:700}
+.decl{margin:14px 0 0;padding:0 18px 0 0;display:grid;gap:8px;font-size:.93rem;color:var(--ink)}
+.declsend{margin:18px 0 14px;padding:16px;border-radius:18px;background:var(--mist);text-align:start}
+.declsend p{margin:0 0 12px;color:var(--ink)}
+.declsend .btn{margin-top:4px}
+.step[data-step="8"] .btn{margin-top:10px}
 .done{text-align:center;padding:16px 0}
 .done img{margin:0 auto 10px}
 .done p{color:var(--sub)}
@@ -186,7 +207,14 @@ img{display:block}
 @media (min-width:760px){
   body{padding-bottom:0}
   .dock{display:none}
-  .hero{padding:80px 24px 110px}
+  .hero{padding:64px 24px 110px}
+  .hero__inner{max-width:1040px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:". photo" "eb photo" "h1 photo" "lead photo" "cta photo" "feel photo" ". photo";grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:48px;text-align:start}
+  .hero__inner>.eyebrow{grid-area:eb;align-self:end}
+  .hero h1{grid-area:h1}
+  .hero__lead{grid-area:lead;margin-inline:0}
+  .hero__photo{grid-area:photo;margin:0;max-width:none;aspect-ratio:4/5}
+  .hero__inner>.hero__cta{grid-area:cta;justify-content:flex-start;margin-inline:0}
+  .feel{grid-area:feel;justify-content:flex-start;align-self:start}
   .hero__cta{flex-direction:row;justify-content:center;max-width:none}
   .sec{padding-top:64px}
   .track{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;overflow:visible;margin:0;padding:0}
@@ -194,7 +222,6 @@ img{display:block}
   .daypanel{flex:none}
   .class{grid-template-columns:1fr;text-align:center;padding:14px 10px}
   .class__time{grid-row:auto;width:auto;height:auto;padding:8px 0;font-size:1.15rem}
-  .class__lvl{display:block;margin:4px auto 0;width:max-content}
   .class .btn{font-size:.95rem;min-height:44px;padding:0 10px}
   .empty{padding:14px 10px;font-size:.9rem}
   .empty .btn{font-size:.9rem;min-height:44px;padding:0 12px}
